@@ -598,3 +598,91 @@ msgstr ""
 #: src/app/ui/streaming/streaming.view.c:120
 msgid "Performance"
 msgstr ""
+
+#: src/app/ui/settings/panes/pref_res.c
+msgid "%d * %d (Custom)"
+msgstr ""
+
+#: src/app/ui/settings/panes/pref_fps.c
+msgid "%d FPS"
+msgstr ""
+
+#: src/app/ui/settings/panes/pref_fps.c
+msgid "%d FPS (Custom)"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Adjust pointer speed when the touchpad is used as a mouse."
+msgstr ""
+
+#: src/app/ui/settings/panes/pref_fps.c
+msgid "Custom FPS"
+msgstr ""
+
+#: src/app/ui/settings/panes/pref_res.c
+msgid "Custom Resolution"
+msgstr ""
+
+#: src/app/ui/settings/panes/pref_res.c
+msgid "Enter a custom resolution:"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Gamepad touchpad"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Mode"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Multi-touch gestures"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Natural scrolling"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Note: Some games can enforce a larger deadzone than what Selene is configured to use."
+msgstr ""
+
+#: src/app/ui/help/help.dialog.c
+msgid "Open Moonlight TV reference wiki"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Pointer speed"
+msgstr ""
+
+#: src/app/app.c
+msgid "Quit Selene?"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Scrolling follows your fingers, like on a phone."
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Send as mouse"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Send as touchpad"
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Send as touchpad forwards touches to the host, for games with built-in touchpad support. Send as mouse uses the touchpad as a trackpad instead."
+msgstr ""
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Use two fingers to scroll and to right click. Turn off if you trigger them by accident."
+msgstr ""
+
+#: src/app/backend/apploader/apploader.c
+msgid "This host is in use by another device. Quit or leave the host on that device, then try again."
+msgstr ""
+
+#: src/app/ui/launcher/apps.controller.c
+msgid "Host in use"
+msgstr ""

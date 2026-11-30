@@ -47,11 +47,11 @@ msgstr "Estéreo"
 
 #: src/app/app_settings.c:34
 msgid "5.1 Surround"
-msgstr ""
+msgstr "Surround 5.1"
 
 #: src/app/app_settings.c:35
 msgid "7.1 Surround"
-msgstr ""
+msgstr "Surround 7.1"
 
 #: src/app/platform/common/i18n_common.c:6
 msgid "System Language"
@@ -67,7 +67,7 @@ msgstr "Ajuda"
 
 #: src/app/ui/help/help.dialog.c:36
 msgid "Input"
-msgstr ""
+msgstr "Entrada"
 
 #: src/app/ui/help/help.dialog.c:37
 msgid "Gamepad hotkeys"
@@ -79,7 +79,7 @@ msgstr "Teclas do controle remoto"
 
 #: src/app/ui/help/help.dialog.c:41
 msgid "More help"
-msgstr ""
+msgstr "Mais ajuda"
 
 #: src/app/ui/help/help.dialog.c:42
 msgid "Open moonlight-tv Wiki"
@@ -95,7 +95,7 @@ msgstr "Endereço IP"
 
 #: src/app/ui/launcher/add.dialog.c:62
 msgid "IPv4 or IPv6 address"
-msgstr ""
+msgstr "Endereço IPv4 ou IPv6"
 
 #: src/app/ui/launcher/add.dialog.c:81
 msgid "Failed to add computer."
@@ -136,7 +136,7 @@ msgstr "Não pareado"
 
 #: src/app/ui/launcher/apps.controller.c:405
 msgid "Press \"Pair\" to pair this host with your account."
-msgstr ""
+msgstr "Pressione \"Parear\" para parear este host com sua conta."
 
 #. server has error
 #: src/app/ui/launcher/apps.controller.c:415
@@ -206,7 +206,7 @@ msgstr "Nenhum decodificador funcionando"
 #: src/app/ui/launcher/launcher.controller.c:472
 msgid "Streaming can't work without a valid decoder.\n"
 "(If your device supports moonlight-embedded, install it and Moonlight will use it automatically.)"
-msgstr ""
+msgstr "O streaming não funciona sem um decodificador válido.\n(Se o seu dispositivo for compatível com o moonlight-embedded, instale-o e ele será usado automaticamente.)"
 
 #: src/app/ui/launcher/launcher.controller.c:476
 msgid "Streaming can't work without a valid decoder."
@@ -214,12 +214,12 @@ msgstr "A transmissão não funciona sem um decodificador válido."
 
 #: src/app/ui/launcher/launcher.controller.c:483
 msgid "Can't save settings"
-msgstr ""
+msgstr "Não foi possível salvar as configurações"
 
 #: src/app/ui/launcher/launcher.controller.c:486
 msgid "Can't find a writable directory to save settings. Settings and pairing information will be lost when the TV is turned off.\n\n"
 "(If you're using webOS 3.0 or newer, restart the TV may fix this issue.)"
-msgstr ""
+msgstr "Nenhuma pasta gravável foi encontrada para salvar as configurações. As configurações e os pareamentos serão perdidos quando a TV for desligada.\n\n(No webOS 3.0 ou mais recente, reiniciar a TV pode resolver.)"
 
 #. Use list button for normal container
 #: src/app/ui/launcher/launcher.view.c:107
@@ -310,7 +310,7 @@ msgstr "Backend de áudio - usando %s"
 #: src/app/ui/settings/panes/audio.pane.c:110
 #: src/app/ui/settings/settings.controller.c:24
 msgid "Audio Settings"
-msgstr ""
+msgstr "Configurações de áudio"
 
 #: src/app/ui/settings/panes/audio.pane.c:112
 msgid "Sound Channels (Experimental)"
@@ -318,12 +318,12 @@ msgstr "Canais de Som (Experimental)"
 
 #: src/app/ui/settings/panes/av_pane.c:29
 msgid "Moonlight embedded will pick the suitable decoder automatically"
-msgstr ""
+msgstr "O moonlight-embedded escolherá o decodificador adequado automaticamente"
 
 #: src/app/ui/settings/panes/av_pane.c:50
 #, c-format
 msgid "%s is conflicting with %s"
-msgstr ""
+msgstr "%s está em conflito com %s"
 
 #: src/app/ui/settings/panes/basic.pane.c:95
 msgid "Resolution and FPS"
@@ -339,7 +339,7 @@ msgstr "Tela cheia"
 
 #: src/app/ui/settings/panes/basic.pane.c:166
 msgid "Can't use windowed UI for this decoder"
-msgstr ""
+msgstr "Não é possível usar a interface em janela com este decodificador"
 
 #: src/app/ui/settings/panes/basic.pane.c:172
 #: src/app/ui/settings/panes/basic.pane.c:173
@@ -381,15 +381,15 @@ msgstr "Não envia mouse, teclado ou controle para o computador host."
 
 #: src/app/ui/settings/panes/input.pane.c:49
 msgid "Capture system keys"
-msgstr ""
+msgstr "Capturar teclas do sistema"
 
 #: src/app/ui/settings/panes/input.pane.c:50
 msgid "Capture and send system keys (e.g. Meta/Win key) to host computer."
-msgstr ""
+msgstr "Captura e envia teclas do sistema (ex.: tecla Meta/Windows) para o computador host."
 
 #: src/app/ui/settings/panes/input.pane.c:52
 msgid "Mouse"
-msgstr ""
+msgstr "Mouse"
 
 #: src/app/ui/settings/panes/input.pane.c:55
 msgid "Use mouse hardware"
@@ -415,11 +415,11 @@ msgstr "Controle"
 #: src/app/ui/settings/panes/input.pane.c:70
 #: src/app/ui/settings/panes/input.pane.c:111
 msgid "Analog stick deadzone"
-msgstr ""
+msgstr "Zona morta do analógico"
 
 #: src/app/ui/settings/panes/input.pane.c:74
 msgid "Note: Some games can enforce a larger deadzone than what Moonlight is configured to use."
-msgstr ""
+msgstr "Observação: alguns jogos podem impor uma zona morta maior do que a configurada aqui."
 
 #: src/app/ui/settings/panes/input.pane.c:77
 msgid "Virtual mouse"
@@ -427,7 +427,7 @@ msgstr "Mouse virtual"
 
 #: src/app/ui/settings/panes/input.pane.c:78
 msgid "Press LB + RS to move mouse cursor with sticks. LT/RT for left/right mouse buttons."
-msgstr ""
+msgstr "Pressione LB + RS para mover o cursor do mouse com os analógicos. LT/RT para os botões esquerdo/direito do mouse."
 
 #: src/app/ui/settings/panes/input.pane.c:81
 msgid "Swap ABXY buttons"
@@ -449,15 +449,15 @@ msgstr "Decodificador de vídeo - usando %s"
 #: src/app/ui/settings/panes/video.pane.c:93
 #: src/app/ui/settings/settings.controller.c:25
 msgid "Video Settings"
-msgstr ""
+msgstr "Configurações de vídeo"
 
 #: src/app/ui/settings/panes/video.pane.c:95
 msgid "Use H265 when possible"
-msgstr ""
+msgstr "Usar H265 quando possível"
 
 #: src/app/ui/settings/panes/video.pane.c:99
 msgid "H265 usually has better graphics, and supports HDR."
-msgstr ""
+msgstr "O H265 geralmente tem imagem melhor e suporta HDR."
 
 #: src/app/ui/settings/panes/video.pane.c:102
 #, c-format
@@ -466,20 +466,20 @@ msgstr "Decodificador %s não suporta o codec H265"
 
 #: src/app/ui/settings/panes/video.pane.c:106
 msgid "Use AV1 when possible (Experimental)"
-msgstr ""
+msgstr "Usar AV1 quando possível (experimental)"
 
 #: src/app/ui/settings/panes/video.pane.c:111
 msgid "AV1 usually has better graphics, and supports HDR. However, it might be much slower than H265 or H264."
-msgstr ""
+msgstr "O AV1 geralmente tem imagem melhor e suporta HDR, mas pode ser bem mais lento que o H265 ou o H264."
 
 #: src/app/ui/settings/panes/video.pane.c:115
 #, c-format
 msgid "%s decoder doesn't support AV1 codec."
-msgstr ""
+msgstr "O decodificador %s não suporta o codec AV1."
 
 #: src/app/ui/settings/panes/video.pane.c:119
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 #: src/app/ui/settings/panes/video.pane.c:126
 msgid "Learn more about HDR feature."
@@ -492,7 +492,7 @@ msgstr "Decodificador %s não suporta HDR."
 
 #: src/app/ui/settings/panes/video.pane.c:163
 msgid "H265 or AV1 is required to use HDR."
-msgstr ""
+msgstr "É necessário H265 ou AV1 para usar HDR."
 
 #: src/app/ui/settings/panes/video.pane.c:166
 msgid "HDR is only supported on certain games and when connecting to supported monitor."
@@ -524,19 +524,19 @@ msgstr "Algumas configurações requerem uma reinicialização para ter efeito."
 
 #: src/app/ui/streaming/hints.c:9
 msgid "Long press BACK (or press EXIT for traditional TV remote) while streaming, to open status overlay."
-msgstr ""
+msgstr "Durante o streaming, segure VOLTAR (ou pressione EXIT no controle tradicional) para abrir o painel de status."
 
 #: src/app/ui/streaming/hints.c:10
 msgid "Frequent lagging on 5GHz Wi-Fi? Try changing to another channel, check Help for details."
-msgstr ""
+msgstr "Travamentos frequentes no Wi-Fi de 5 GHz? Tente trocar de canal; veja a Ajuda para detalhes."
 
 #: src/app/ui/streaming/hints.c:11
 msgid "Xbox One/Series controller can't be directly connected via cable or official adapter."
-msgstr ""
+msgstr "Controles de Xbox One/Series não podem ser conectados diretamente por cabo ou pelo adaptador oficial."
 
 #: src/app/ui/streaming/hints.c:13
 msgid "If you have ultra-wide monitor, you may need to change its resolution to fit 16:9 for streaming."
-msgstr ""
+msgstr "Com monitor ultrawide, talvez seja preciso mudar a resolução dele para 16:9 durante o streaming."
 
 #: src/app/ui/streaming/streaming.controller.c:147
 msgid "Connecting..."
@@ -569,5 +569,92 @@ msgstr "Fechar o jogo"
 
 #: src/app/ui/streaming/streaming.view.c:120
 msgid "Performance"
-msgstr ""
+msgstr "Desempenho"
 
+#: src/app/ui/settings/panes/pref_res.c
+msgid "%d * %d (Custom)"
+msgstr "%d * %d (personalizada)"
+
+#: src/app/ui/settings/panes/pref_fps.c
+msgid "%d FPS"
+msgstr "%d FPS"
+
+#: src/app/ui/settings/panes/pref_fps.c
+msgid "%d FPS (Custom)"
+msgstr "%d FPS (personalizado)"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Adjust pointer speed when the touchpad is used as a mouse."
+msgstr "Ajusta a velocidade do ponteiro quando o touchpad é usado como mouse."
+
+#: src/app/ui/settings/panes/pref_fps.c
+msgid "Custom FPS"
+msgstr "FPS personalizado"
+
+#: src/app/ui/settings/panes/pref_res.c
+msgid "Custom Resolution"
+msgstr "Resolução personalizada"
+
+#: src/app/ui/settings/panes/pref_res.c
+msgid "Enter a custom resolution:"
+msgstr "Digite uma resolução personalizada:"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Gamepad touchpad"
+msgstr "Touchpad do controle"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Mode"
+msgstr "Modo"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Multi-touch gestures"
+msgstr "Gestos multitoque"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Natural scrolling"
+msgstr "Rolagem natural"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Note: Some games can enforce a larger deadzone than what Selene is configured to use."
+msgstr "Observação: alguns jogos podem impor uma zona morta maior do que a configurada no Selene."
+
+#: src/app/ui/help/help.dialog.c
+msgid "Open Moonlight TV reference wiki"
+msgstr "Abrir a wiki de referência do Moonlight TV"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Pointer speed"
+msgstr "Velocidade do ponteiro"
+
+#: src/app/app.c
+msgid "Quit Selene?"
+msgstr "Sair do Selene?"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Scrolling follows your fingers, like on a phone."
+msgstr "A rolagem acompanha os dedos, como no celular."
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Send as mouse"
+msgstr "Enviar como mouse"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Send as touchpad"
+msgstr "Enviar como touchpad"
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Send as touchpad forwards touches to the host, for games with built-in touchpad support. Send as mouse uses the touchpad as a trackpad instead."
+msgstr "Enviar como touchpad repassa os toques ao host, para jogos com suporte nativo a touchpad. Enviar como mouse usa o touchpad como trackpad."
+
+#: src/app/ui/settings/panes/input.pane.c
+msgid "Use two fingers to scroll and to right click. Turn off if you trigger them by accident."
+msgstr "Use dois dedos para rolar e para o clique direito. Desative se acionar sem querer."
+
+#: src/app/backend/apploader/apploader.c
+msgid "This host is in use by another device. Quit or leave the host on that device, then try again."
+msgstr "Este host está em uso por outro aparelho. Saia do host ou encerre a sessão nesse aparelho e tente de novo."
+
+#: src/app/ui/launcher/apps.controller.c
+msgid "Host in use"
+msgstr "Host em uso"
