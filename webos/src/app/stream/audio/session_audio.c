@@ -112,6 +112,10 @@ static void aud_feed(char *sampleData, int sampleLength) {
     if (decoder != NULL) {
         int decode_len = opus_multistream_decode(decoder, (unsigned char *) sampleData, sampleLength,
                                                  (opus_int16 *) buffer, frame_size, 0);
+        if (decode_len <= 0) {
+            // A negative error code would become a huge size_t length in the feed below
+            return;
+        }
         SS4S_PlayerAudioFeed(player, buffer, unit_size * decode_len);
     } else {
         SS4S_PlayerAudioFeed(player, (unsigned char *) sampleData, sampleLength);
@@ -150,5 +154,11 @@ AUDIO_RENDERER_CALLBACKS ss4s_aud_callbacks = {
         .init = aud_init,
         .cleanup = aud_cleanup,
         .decodeAndPlaySample = aud_feed,
+#if TARGET_WEBOS
+        // No direct submit: the NDL backend may decode/re-encode 5.1 Opus (opus_fix), and doing that on the
+        // RTP receive thread stalls socket reads enough to drop audio packets at high bitrates.
+        .capabilities = 0,
+#else
         .capabilities = CAPABILITY_DIRECT_SUBMIT,
+#endif
 };

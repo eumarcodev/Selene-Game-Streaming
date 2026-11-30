@@ -563,6 +563,22 @@ void LiInterruptConnection(void);
 // from the integer passed to the ConnListenerStageXXX callbacks
 const char* LiGetStageName(int stage);
 
+// Running audio counters for the performance overlay (Selene extension). All values only grow
+// during a connection and wrap at 2^32, so callers should compute differences with unsigned math.
+// They are reset by LiStartConnection().
+typedef struct _STREAM_STATS {
+    uint32_t audioPacketsReceived;   // Audio packets handed to the decoder after FEC
+    uint32_t audioPacketsLost;       // Audio packets still missing after FEC (gaps in the sequence)
+    uint32_t audioPacketsRecovered;  // Audio packets rebuilt from FEC
+    uint32_t audioBlocksUnrecoverable; // Audio FEC blocks given up on
+    uint32_t audioPacketsDiscarded;  // Audio packets dropped by the client because they arrived too late
+    uint32_t audioStalls;            // Times audio stopped arriving and then came in a burst
+    uint32_t audioStallMaxMs;        // Longest such stall since the previous LiGetStreamStats() call (reset by it)
+} STREAM_STATS, *PSTREAM_STATS;
+
+// Copies the counters. audioStallMaxMs is a maximum over the window since the previous call and is reset.
+void LiGetStreamStats(PSTREAM_STATS stats);
+
 // This function returns an estimate of the current RTT to the host PC obtained via ENet
 // protocol statistics. This function will fail if the current GFE version does not use
 // ENet for the control stream (very old versions), or if the ENet peer is not connected.
