@@ -4,3 +4,18 @@
 [submodule "third_party/pyrowave"]
 	path = third_party/pyrowave
 	url = https://github.com/eumarcodev/pyrowave.git
+[submodule "webos/third_party/lvgl"]
+	path = webos/third_party/lvgl
+	url = https://github.com/mariotaku/lvgl.git
+[submodule "webos/third_party/ss4s"]
+	path = webos/third_party/ss4s
+	url = https://github.com/mariotaku/ss4s.git
+[submodule "webos/third_party/commons"]
+	path = webos/third_party/commons
+	url = https://github.com/mariotaku/commons-c.git
+[submodule "webos/third_party/Unity"]
+	path = webos/third_party/Unity
+	url = https://github.com/ThrowTheSwitch/Unity.git
+[submodule "webos/third_party/libmicrodns"]
+	path = webos/third_party/libmicrodns
+	url = https://github.com/videolabs/libmicrodns.git
