@@ -534,8 +534,12 @@ static void appload_errored(int code, const char *error, void *userdata) {
 static void appitem_bind(apps_fragment_t *controller, lv_obj_t *item, apploader_item_t *app) {
     appitem_viewholder_t *holder = lv_obj_get_user_data(item);
 
-    coverloader_display(controller->coverloader, &controller->uuid, app->base.id, item,
-                        controller->col_width, controller->col_height);
+    /* The grid rebinds every visible tile on each set_data call (e.g. every poll). coverloader_display()
+     * cancels and restarts the load, which makes the cover flicker, so skip it when already showing this app. */
+    if (holder->app_id != app->base.id) {
+        coverloader_display(controller->coverloader, &controller->uuid, app->base.id, item,
+                            controller->col_width, controller->col_height);
+    }
     lv_label_set_text(holder->title, app->base.name);
 
     int current_id = pcmanager_server_current_app(pcmanager, &controller->uuid);
@@ -824,5 +828,7 @@ static lv_gridview_data_change_t *apps_list_detect_change(const apploader_list_t
         }
     }
     *num_changes = 0;
-    return NULL;
+    /* Must be non-NULL: lv_gridview_set_data_advanced() treats NULL changes as "scrap all views",
+     * which recycles and rebinds every visible tile even when nothing changed. Freed by the caller. */
+    return calloc(1, sizeof(lv_gridview_data_change_t));
 }
