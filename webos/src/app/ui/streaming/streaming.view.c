@@ -126,6 +126,7 @@ lv_obj_t *streaming_scene_create(lv_fragment_t *self, lv_obj_t *parent) {
 
     controller->stats_items.decoder = stat_label(stats, "Video");
     controller->stats_items.audio = stat_label(stats, "Audio");
+    controller->stats_items.audio_loss = stat_label(stats, "Audio loss");
 
     controller->stats_items.rtt = stat_label(stats, "Network RTT");
     controller->stats_items.net_fps = stat_label(stats, "Network framerate");
@@ -206,8 +207,11 @@ static lv_obj_t *overlay_title(lv_obj_t *parent, const char *title, streaming_co
     lv_obj_set_style_pad_hor(stats_title, LV_DPX(15), 0);
     lv_obj_set_style_pad_ver(stats_title, LV_DPX(10), 0);
     lv_obj_t *stats_pin = lv_btn_create(stats_title);
+    // In the overlay group so a gamepad/remote can reach it (UP from the buttons). Not LV_OBJ_FLAG_CHECKABLE:
+    // that flips it on the arrow keys used to move focus away, so the controller toggles it on click instead.
     lv_group_remove_obj(stats_pin);
-    lv_obj_add_flag(stats_pin, LV_OBJ_FLAG_CHECKABLE);
+    lv_group_add_obj(controller->group, stats_pin);
+    lv_obj_add_style(stats_pin, &controller->overlay_button_style_focused, LV_STATE_FOCUS_KEY);
     lv_obj_set_style_bg_color(stats_pin, lv_color_black(), 0);
     lv_obj_set_style_bg_opa(stats_pin, LV_OPA_20, 0);
     lv_obj_set_style_pad_all(stats_pin, 0, 0);

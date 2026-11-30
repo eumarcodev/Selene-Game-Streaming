@@ -40,6 +40,8 @@ static void update_buttons_layout(streaming_controller_t *controller);
 
 static void pin_toggle(lv_event_t *e);
 
+static void pin_clicked(lv_event_t *e);
+
 const lv_fragment_class_t streaming_controller_class = {
         .constructor_cb = constructor,
         .destructor_cb = controller_dtor,
@@ -80,6 +82,12 @@ bool streaming_refresh_stats() {
     }
     lv_label_set_text_fmt(controller->stats_items.audio, "%s, %s (%s)", audio_stream_info.format,
                           audio_stream_info.channels, SS4S_ModuleInfoGetId(app->ss4s.selection.audio_module));
+    // Late packets are dropped by the client queue, so they are kept apart from network loss
+    STREAM_STATS stream_stats;
+    LiGetStreamStats(&stream_stats);
+    lv_label_set_text_fmt(controller->stats_items.audio_loss, "%u lost, %u late, %u FEC recovered",
+                          (unsigned) stream_stats.audioPacketsLost, (unsigned) stream_stats.audioPacketsDiscarded,
+                          (unsigned) stream_stats.audioPacketsRecovered);
     lv_label_set_text_fmt(controller->stats_items.rtt, "%d ms (var. %d ms)", dst->rtt, dst->rttVariance);
     lv_label_set_text_fmt(controller->stats_items.net_fps, "%.2f FPS", dst->receivedFps);
     lv_label_set_text_fmt(controller->stats_items.net_bitrate, "%u kbps",
@@ -226,6 +234,10 @@ static void on_view_created(lv_fragment_t *self, lv_obj_t *view) {
     controller->notice_label = notice_label;
 
     lv_obj_add_event_cb(controller->stats_pin, pin_toggle, LV_EVENT_VALUE_CHANGED, controller->stats);
+    lv_obj_add_event_cb(controller->stats_pin, pin_clicked, LV_EVENT_CLICKED, NULL);
+    // Keys don't bubble from the stats panel to the overlay (and it moves to the top layer when pinned)
+    lv_obj_add_event_cb(controller->stats_pin, overlay_key_cb, LV_EVENT_KEY, controller);
+    lv_obj_add_event_cb(controller->stats_pin, hide_overlay, LV_EVENT_CANCEL, controller);
 
 #if !defined(TARGET_WEBOS)
     const app_settings_t *settings = &controller->global->settings;
@@ -305,6 +317,10 @@ static void hide_overlay(lv_event_t *event) {
     streaming_controller_t *controller = (streaming_controller_t *) lv_event_get_user_data(event);
     app_input_set_button_points(&controller->global->ui.input, NULL);
     lv_obj_add_flag(controller->base.obj, LV_OBJ_FLAG_HIDDEN);
+    /* A pinned panel stays up while playing; don't leave the focus outline on its pin. */
+    if (lv_group_get_focused(controller->group) == controller->stats_pin) {
+        lv_group_focus_obj(controller->quit_btn);
+    }
     if (!overlay_showing) {
         return;
     }
@@ -317,12 +333,23 @@ static void hide_overlay(lv_event_t *event) {
 static void overlay_key_cb(lv_event_t *e) {
     streaming_controller_t *controller = lv_event_get_user_data(e);
     lv_group_t *group = controller->group;
+    bool on_pin = lv_group_get_focused(group) == controller->stats_pin;
     switch (lv_event_get_key(e)) {
         case LV_KEY_LEFT:
             lv_group_focus_prev(group);
             break;
         case LV_KEY_RIGHT:
             lv_group_focus_next(group);
+            break;
+        case LV_KEY_UP:
+            if (!on_pin) {
+                lv_group_focus_obj(controller->stats_pin);
+            }
+            break;
+        case LV_KEY_DOWN:
+            if (on_pin) {
+                lv_group_focus_obj(controller->quit_btn);
+            }
             break;
         default:
             break;
@@ -356,4 +383,14 @@ static void pin_toggle(lv_event_t *e) {
         lv_obj_set_parent(toggle_view, fragment->obj);
         lv_obj_clear_state(toggle_view, LV_STATE_USER_1);
     }
+}
+
+static void pin_clicked(lv_event_t *e) {
+    lv_obj_t *pin = lv_event_get_current_target(e);
+    if (lv_obj_has_state(pin, LV_STATE_CHECKED)) {
+        lv_obj_clear_state(pin, LV_STATE_CHECKED);
+    } else {
+        lv_obj_add_state(pin, LV_STATE_CHECKED);
+    }
+    lv_event_send(pin, LV_EVENT_VALUE_CHANGED, NULL);
 }

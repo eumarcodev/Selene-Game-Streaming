@@ -23,6 +23,7 @@ typedef struct {
     struct {
         lv_obj_t *decoder;
         lv_obj_t *audio;
+        lv_obj_t *audio_loss;
         lv_obj_t *rtt;
         lv_obj_t *net_fps;
         lv_obj_t *net_bitrate;
