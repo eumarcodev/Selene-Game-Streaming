@@ -39,6 +39,8 @@ typedef struct {
     lv_obj_t *actions;
 
     lv_obj_t *quit_progress;
+    /** Renews the Helios host claim while the app list is shown */
+    lv_timer_t *claim_timer;
 
     appitem_styles_t appitem_style;
     int col_count;

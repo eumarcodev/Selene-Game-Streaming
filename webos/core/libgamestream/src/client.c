@@ -55,7 +55,7 @@
 #include "set_error.h"
 #include "conf.h"
 
-static int load_server_status(GS_CLIENT hnd, PSERVER_DATA server);
+static int load_server_status(GS_CLIENT hnd, PSERVER_DATA server, const char *helios_lock);
 
 static int resolve_ports(GS_CLIENT hnd, const char *address, uint16_t port, uint16_t *https_port);
 
@@ -472,9 +472,8 @@ int gs_applist(GS_CLIENT hnd, const SERVER_DATA *server, PAPP_LIST *list) {
     construct_url(hnd, url, sizeof(url), true, server->serverInfo.address, server_port(server, true), "applist", NULL);
     if (http_request(hnd->http, url, data) != GS_OK) {
         ret = gs_set_error(GS_IO_ERROR, "Failed to get apps list");
-    } else if (xml_status(data->memory, data->size) == GS_ERROR) {
-        ret = GS_ERROR;
-    } else if (xml_applist(data->memory, data->size, list) != GS_OK) {
+    } else if ((ret = xml_status(data->memory, data->size)) == GS_OK &&
+               xml_applist(data->memory, data->size, list) != GS_OK) {
         ret = GS_INVALID;
     }
 
@@ -581,7 +580,7 @@ int gs_start_app(GS_CLIENT hnd, PSERVER_DATA server, STREAM_CONFIGURATION *confi
         goto cleanup;
     }
 
-    if ((ret = xml_status(data->memory, data->size) != GS_OK)) {
+    if ((ret = xml_status(data->memory, data->size)) != GS_OK) {
         goto cleanup;
     }
     if ((ret = xml_search_ex(data->memory, data->size, "gamesession", true, &result)) != GS_OK &&
@@ -742,10 +741,20 @@ int gs_get_status(GS_CLIENT hnd, PSERVER_DATA server, const char *address, uint1
     server->serverInfo.address = address;
     server->extPort = port;
     server->unsupported = unsupported;
-    return load_server_status(hnd, server);
+    return load_server_status(hnd, server, NULL);
 }
 
-static int load_server_status(GS_CLIENT hnd, PSERVER_DATA server) {
+int gs_claim_host(GS_CLIENT hnd, PSERVER_DATA server, const char *address, uint16_t port, bool unsupported,
+                  bool claim) {
+    LiInitializeServerInformation(&server->serverInfo);
+    server->serverInfo.address = address;
+    server->extPort = port;
+    server->unsupported = unsupported;
+    return load_server_status(hnd, server, claim ? "1" : "0");
+}
+
+/* helios_lock: NULL for a plain serverinfo, otherwise the Helios "helioslock" value (HTTPS only). */
+static int load_server_status(GS_CLIENT hnd, PSERVER_DATA server, const char *helios_lock) {
     int ret = GS_OK;
     if (server->extPort != 0 && server->httpsPort == 0) {
         ret = resolve_ports(hnd, server->serverInfo.address, server->extPort, &server->httpsPort);
@@ -771,8 +780,13 @@ static int load_server_status(GS_CLIENT hnd, PSERVER_DATA server) {
         // make another request over HTTP if the HTTPS request fails. We can't just use HTTP
         // for everything because it doesn't accurately tell us if we're paired.
         bool secure = i == 0;
-        construct_url(hnd, url, sizeof(url), secure, server->serverInfo.address, server_port(server, secure),
-                      "serverinfo", NULL);
+        if (secure && helios_lock != NULL) {
+            construct_url(hnd, url, sizeof(url), secure, server->serverInfo.address, server_port(server, secure),
+                          "serverinfo", "helioslock=%s", helios_lock);
+        } else {
+            construct_url(hnd, url, sizeof(url), secure, server->serverInfo.address, server_port(server, secure),
+                          "serverinfo", NULL);
+        }
 
         HTTP_DATA *data = http_data_alloc();
         if (data == NULL) {
@@ -876,6 +890,12 @@ static int load_server_status(GS_CLIENT hnd, PSERVER_DATA server) {
             // if streaming is not active.
             server->currentGame = 0;
         }
+
+        // Helios extension: 1 when another device owns the host. Sunshine/GFE don't send it (= false).
+        char *busyText = NULL;
+        server->busyWithOtherClient = xml_search(data->memory, data->size, "BusyWithOtherClient", &busyText) == GS_OK &&
+                                      strcmp(busyText, "1") == 0;
+        free(busyText);
         ret = GS_OK;
 
         cleanup:

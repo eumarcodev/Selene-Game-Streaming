@@ -3,6 +3,7 @@
 #include "app.h"
 #include "errors.h"
 #include "util/bus.h"
+#include "util/i18n.h"
 #include "lazy.h"
 #include "refcounter.h"
 
@@ -141,6 +142,9 @@ static int task_run(apploader_task_ctx_t *task) {
     GS_CLIENT client = lazy_obtain(&task->loader->client);
     if ((ret = gs_applist(client, node->server, &ll)) != GS_OK) {
         gs_get_error(&error);
+        if (ret == GS_HOST_BUSY) {
+            error = locstr("This host is in use by another device. Quit or leave the host on that device, then try again.");
+        }
         goto finish;
     }
     if (ll == NULL) {

@@ -42,6 +42,8 @@ typedef struct _SERVER_DATA {
     bool supportsHdr;
     bool unsupported;
     bool isGfe;
+    /** Helios serverinfo BusyWithOtherClient: another device owns the host */
+    bool busyWithOtherClient;
     int currentGame;
     int serverMajorVersion;
     const char *gsVersion;
@@ -66,6 +68,11 @@ void gs_set_timeout(GS_CLIENT hnd, int timeout_secs);
 void gs_set_device_name(GS_CLIENT hnd, const char *name);
 
 int gs_get_status(GS_CLIENT hnd, PSERVER_DATA server, const char *address, uint16_t port, bool unsupported);
+
+/* gs_get_status() that also claims (claim=true) or releases the host on Helios, which serves one device at a time.
+ * Other hosts ignore the request parameter. A refused claim shows as server->busyWithOtherClient. */
+int gs_claim_host(GS_CLIENT hnd, PSERVER_DATA server, const char *address, uint16_t port, bool unsupported,
+                  bool claim);
 
 int gs_start_app(GS_CLIENT hnd, PSERVER_DATA server, PSTREAM_CONFIGURATION config, int appId, bool is_gfe, bool sops,
                  bool localaudio, int gamepad_mask, const char *surround_params);

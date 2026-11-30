@@ -31,5 +31,7 @@
 #define GS_ERROR -9
 #define GS_NOT_SUPPORTED_SOPS_RESOLUTION -10
 #define GS_BAD_CONF -11
+/** Helios refused the request: another device is using the host (status 503 "...in use by another device..."). */
+#define GS_HOST_BUSY -12
 
 int gs_get_error(const char **message);

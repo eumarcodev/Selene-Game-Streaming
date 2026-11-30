@@ -60,6 +60,10 @@ static void applist_focus_leave(lv_event_t *event);
 
 static void update_view_state(apps_fragment_t *controller);
 
+static bool host_busy(const apps_fragment_t *controller);
+
+static void claim_timer_cb(lv_timer_t *timer);
+
 static void appitem_bind(apps_fragment_t *controller, lv_obj_t *item, apploader_item_t *app);
 
 static int adapter_item_count(lv_obj_t *, void *data);
@@ -261,8 +265,29 @@ static void on_view_created(lv_fragment_t *self, lv_obj_t *view) {
             apploader_load(controller->apploader);
         }
     }
+    // Helios serves one device at a time: this device keeps the host while the app list is shown
+    pcmanager_claim_host(pcmanager, &controller->uuid, true);
+    controller->claim_timer = lv_timer_create(claim_timer_cb, 2000, controller);
     current_instance = controller;
     update_view_state(controller);
+}
+
+static void claim_timer_cb(lv_timer_t *timer) {
+    apps_fragment_t *controller = timer->user_data;
+    // While streaming the host ties ownership to the stream, so there is nothing to renew
+    if (controller->global->session != NULL) {
+        return;
+    }
+    const SERVER_STATE *state = pcmanager_state(pcmanager, &controller->uuid);
+    if (state == NULL || state->code != SERVER_STATE_AVAILABLE) {
+        return;
+    }
+    pcmanager_claim_host(pcmanager, &controller->uuid, true);
+}
+
+static bool host_busy(const apps_fragment_t *controller) {
+    const pclist_t *node = pcmanager_node(pcmanager, &controller->uuid);
+    return node != NULL && node->server != NULL && node->server->busyWithOtherClient;
 }
 
 static void obj_will_delete(lv_fragment_t *self, lv_obj_t *obj) {
@@ -295,6 +320,11 @@ static void on_destroy_view(lv_fragment_t *self, lv_obj_t *view) {
     current_instance = NULL;
     apps_fragment_t *controller = (apps_fragment_t *) self;
     controller->show_hidden_apps = false;
+    if (controller->claim_timer != NULL) {
+        lv_timer_del(controller->claim_timer);
+        controller->claim_timer = NULL;
+        pcmanager_claim_host(pcmanager, &controller->uuid, false);
+    }
     pcmanager_unregister_listener(pcmanager, &pc_listeners);
     coverloader_unref(controller->coverloader);
 }
@@ -329,7 +359,7 @@ static void on_host_updated(const uuidstr_t *uuid, void *userdata) {
     if (!uuidstr_t_equals_t(&controller->uuid, uuid)) { return; }
     const SERVER_STATE *state = pcmanager_state(pcmanager, uuid);
     if (state == NULL) { return; }
-    if (state->code == SERVER_STATE_AVAILABLE) {
+    if (state->code == SERVER_STATE_AVAILABLE && !host_busy(controller)) {
         apploader_load(controller->apploader);
     }
     update_view_state(controller);
@@ -381,6 +411,16 @@ static void update_view_state(apps_fragment_t *controller) {
             break;
         }
         case SERVER_STATE_AVAILABLE: {
+            if (host_busy(controller)) {
+                // The claim keeps being retried, so the list opens by itself once the other device leaves
+                show_error(controller, locstr("Host in use"),
+                           locstr("This host is in use by another device. Quit or leave the host on that device, "
+                                  "then try again."), NULL);
+                set_actions(controller, action_labels_error, action_callbacks_error);
+                lv_group_focus_obj(controller->actions);
+                lv_obj_add_state(controller->actions, LV_STATE_FOCUS_KEY);
+                break;
+            }
             switch (apploader_state(controller->apploader)) {
                 case APPLOADER_STATE_LOADING: {
                     // is loading apps

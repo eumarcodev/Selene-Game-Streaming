@@ -28,6 +28,10 @@ int worker_add_by_host(worker_context_t *context);
 
 int worker_host_update(worker_context_t *context);
 
+int worker_host_claim(worker_context_t *context);
+
+int worker_host_release(worker_context_t *context);
+
 worker_context_t *worker_context_new(pcmanager_t *manager, const uuidstr_t *uuid, pcmanager_callback_t callback,
                                      void *userdata);
 

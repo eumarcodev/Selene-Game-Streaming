@@ -70,6 +70,11 @@ bool pcmanager_quitapp(pcmanager_t *manager, const uuidstr_t *uuid, pcmanager_ca
     return true;
 }
 
+void pcmanager_claim_host(pcmanager_t *manager, const uuidstr_t *uuid, bool claim) {
+    worker_context_t *ctx = worker_context_new(manager, uuid, NULL, NULL);
+    pcmanager_worker_queue(manager, claim ? worker_host_claim : worker_host_release, ctx);
+}
+
 void pcmanager_request_update(pcmanager_t *manager, const uuidstr_t *uuid, pcmanager_callback_t callback,
                               void *userdata) {
     commons_log_info("PcManager", "Requesting update for %s", (const char *) uuid);

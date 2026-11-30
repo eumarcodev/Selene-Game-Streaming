@@ -5,6 +5,7 @@
 #include "logging.h"
 #include "errors.h"
 #include "util/user_event.h"
+#include "util/i18n.h"
 #include "input/input_gamepad.h"
 #include "stream/connection/session_connection.h"
 #include "stream/audio/session_audio.h"
@@ -42,7 +43,10 @@ int session_worker(session_t *session) {
         session_set_state(session, STREAMING_ERROR);
         const char *gs_error = NULL;
         gs_get_error(&gs_error);
-        if (gs_error) {
+        if (ret == GS_HOST_BUSY) {
+            streaming_error(session, ret, "%s",
+                            locstr("This host is in use by another device. Quit or leave the host on that device, then try again."));
+        } else if (gs_error) {
             streaming_error(session, ret, "Failed to launch session: %s (code %d)", gs_error, ret);
         } else {
             streaming_error(session, ret, "Failed to launch session: gamestream returned %d", ret);

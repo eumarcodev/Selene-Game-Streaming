@@ -121,6 +121,12 @@ void pcmanager_request_update(pcmanager_t *manager, const uuidstr_t *uuid, pcman
                               void *userdata);
 
 /**
+ * Claim (or renew) the host for this device, or release it. Helios serves one device at a time and drops a claim
+ * that is not renewed within 6 s; other hosts ignore it. A refused claim shows as server->busyWithOtherClient.
+ */
+void pcmanager_claim_host(pcmanager_t *manager, const uuidstr_t *uuid, bool claim);
+
+/**
  * Send Wake-on-LAN packet, and request host info update
  * @param manager
  * @param uuid

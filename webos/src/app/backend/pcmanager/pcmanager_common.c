@@ -28,6 +28,7 @@ PSERVER_DATA serverdata_clone(const SERVER_DATA *src) {
     server->supports4K = src->supports4K;
     server->supportsHdr = src->supportsHdr;
     server->unsupported = src->unsupported;
+    server->busyWithOtherClient = src->busyWithOtherClient;
     server->currentGame = src->currentGame;
     server->serverMajorVersion = src->serverMajorVersion;
     server->gsVersion = strdup_nullable(src->gsVersion);

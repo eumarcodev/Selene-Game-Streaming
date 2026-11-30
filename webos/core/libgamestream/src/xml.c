@@ -132,9 +132,10 @@ int xml_modelist(char *data, size_t len, PDISPLAY_MODE *mode_list) {
 }
 
 int xml_status(char *data, size_t len) {
-    int status = 0;
+    // [0] status_code, [1] set to 1 when Helios says another device is using the host
+    int status[2] = {0, 0};
     XML_Parser parser = XML_ParserCreate("UTF-8");
-    XML_SetUserData(parser, &status);
+    XML_SetUserData(parser, status);
     XML_SetElementHandler(parser, start_status_element, end_status_element);
     if (!XML_Parse(parser, data, (int) len, 1)) {
         int code = XML_GetErrorCode(parser);
@@ -144,7 +145,10 @@ int xml_status(char *data, size_t len) {
     }
 
     XML_ParserFree(parser);
-    return status == STATUS_OK ? GS_OK : GS_ERROR;
+    if (status[0] == STATUS_OK) {
+        return GS_OK;
+    }
+    return status[1] ? GS_HOST_BUSY : GS_ERROR;
 }
 
 void start_element(void *userData, const char *name, const char **atts) {
@@ -248,7 +252,13 @@ void start_status_element(void *userData, const char *name, const char **atts) {
         if (strcmp("status_code", atts[i]) == 0) {
             *status = atoi(atts[i + 1]);
         } else if (*status != STATUS_OK && strcmp("status_message", atts[i]) == 0) {
-            gs_set_error(GS_FAILED, "Bad status %d: %s", *status, atts[i + 1]);
+            // Helios (one device at a time) refuses with 503 and this text; plain Sunshine/GFE never send it
+            if (*status == 503 && strstr(atts[i + 1], "in use by another device") != NULL) {
+                status[1] = 1;
+                gs_set_error(GS_HOST_BUSY, "%s", atts[i + 1]);
+            } else {
+                gs_set_error(GS_FAILED, "Bad status %d: %s", *status, atts[i + 1]);
+            }
         }
     }
 }
