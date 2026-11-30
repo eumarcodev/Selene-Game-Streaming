@@ -1,0 +1,15 @@
+{
+    "id": "@WEBOS_APPINFO_ID@",
+    "version": "@PROJECT_VERSION@",
+    "vendor": "Selene Game Streaming",
+    "type": "native",
+    "main": "bin/selene",
+    "title": "Selene Game Streaming",
+    "icon": "icon.png",
+    "iconColor": "#ffffff",
+    "largeIcon": "icon_large.png",
+    "dialAppName": "Selene",
+    "appDescription": "Game streaming client for Sunshine and GameStream hosts",
+    "supportTouchMode": "full",
+    "useAllMouseButtons": true
+}
