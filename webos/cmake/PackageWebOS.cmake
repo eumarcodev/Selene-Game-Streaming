@@ -14,14 +14,14 @@ foreach (I18N_LOCALE ${I18N_LOCALES})
     install(CODE "file(MAKE_DIRECTORY \"\${CMAKE_INSTALL_PREFIX}/${I18N_JSON_DIR}\")"
             CODE "execute_process(COMMAND ${AWK} -f scripts/webos/po2json.awk src/i18n/${I18N_LOCALE}/messages.po
                 OUTPUT_FILE \"\${CMAKE_INSTALL_PREFIX}/${I18N_JSON_DIR}/cstrings.json\"
-                WORKING_DIRECTORY ${CMAKE_SOURCE_DIR} COMMAND_ERROR_IS_FATAL ANY)")
+                WORKING_DIRECTORY \"${CMAKE_SOURCE_DIR}\" COMMAND_ERROR_IS_FATAL ANY)")
 endforeach ()
 
 # Generation gamepad mapping
 install(CODE "file(MAKE_DIRECTORY \"\${CMAKE_INSTALL_PREFIX}/assets\")"
         CODE "execute_process(COMMAND scripts/webos/gen_gamecontrollerdb.sh
             OUTPUT_FILE \"\${CMAKE_INSTALL_PREFIX}/assets/gamecontrollerdb.txt\"
-            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR} COMMAND_ERROR_IS_FATAL ANY)")
+            WORKING_DIRECTORY \"${CMAKE_SOURCE_DIR}\" COMMAND_ERROR_IS_FATAL ANY)")
 
 # Fake library for cURL ABI issue
 add_dependencies(moonlight commons-curl-abi-fix)
