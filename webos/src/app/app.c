@@ -2,6 +2,7 @@
 #include <SDL.h>
 #include <assert.h>
 #include "lvgl/lv_sdl_drv_input.h"
+#include "lvgl/input/lv_drv_sdl_key.h"
 #include "lvgl/lv_disp_drv_app.h"
 #include "lvgl/util/lv_app_utils.h"
 
@@ -228,6 +229,11 @@ static int app_event_filter(void *userdata, SDL_Event *event) {
             if (app->session != NULL) {
                 session_handle_input_event(app->session, event);
                 return 0;
+            }
+            if (event->type == SDL_CONTROLLERDEVICEREMOVED && app->ui.input.key.indev != NULL) {
+                // A pad that powers off or drops Bluetooth never sends the button-up, so LVGL would keep
+                // repeating a held D-pad direction.
+                lv_sdl_key_input_release_key(app->ui.input.key.indev);
             }
             break;
         }
