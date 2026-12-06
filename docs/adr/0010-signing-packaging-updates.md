@@ -1,6 +1,6 @@
 # ADR 0010: Signing, packaging and updates
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-06
 - Deciders: eumarcodev
 - Issue: eumarcodev/Helios-Server#219

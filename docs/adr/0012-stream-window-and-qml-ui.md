@@ -1,6 +1,6 @@
 # ADR 0012: Stream window vs QML UI, Qt version policy
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-06
 - Deciders: eumarcodev
 - Issue: eumarcodev/Helios-Server#219

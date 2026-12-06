@@ -1,6 +1,6 @@
 # ADR 0011: Pairing key storage, config format, i18n, core API versioning
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-06
 - Deciders: eumarcodev
 - Issue: eumarcodev/Helios-Server#219
