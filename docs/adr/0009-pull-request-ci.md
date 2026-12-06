@@ -172,15 +172,16 @@ Runner labels are pinned (ADR 0005 decision 7); every build job first asserts it
    build + tests of the core (CI only, not shipped), full-tree clang-tidy, the full builds of every app (Android is
    already built by the RC, ADR 0002), longer fuzzing, and the Java unit-test report whose uncovered-line and
    uncovered-branch counts are the ratchet base of decision 3c. It writes the caches of decisions 6-7. It does not
-   block the RC; a failure must open or update an issue, and whether promotion of an RC whose commit failed
-   `develop-ci.yml` is refused is an open question. Unsigned desktop artifacts fail no check here or on PRs; a
+   block the RC; a failure must open or update an issue. It does block promotion (owner decision 2026-12-06): a
+   failed `develop-ci.yml` run on the RC's commit stops `promote.yml`, which requires the run for that exact commit
+   (`rc-sha`) to be green (ADR 0002 rule 12). Unsigned desktop artifacts fail no check here or on PRs; a
    missing signature never blocks a stable (owner decision 3, ADR 0002 rule 20).
 
 ### Run-time budget
 
 10. With warm caches, the PR CI wall time (from `changes` start to `pr-ok` end) must have p90 <= 8 min, for PRs
-    without `deps`. The estimate below is the basis for approval; the real budget is confirmed by measurement
-    (Verification).
+    without `deps` (owner decision 2026-12-06: approved). The estimate below is the basis; the numbers are confirmed by
+    measurement (Verification).
 
 ### Estimate
 
@@ -277,8 +278,8 @@ computed on every mutant of the diff).
 
 - For the first 20 core PRs, record per job and per step the wall time (`gh run view --json jobs`) and the cache hit
   rates; publish p50/p90 in the issue. Replace every U and P number of this ADR with the measurement.
-- If p90 exceeds 8 min with warm caches, the job that sets it must be changed (split, cache, smaller scope) before
-  more gates are added.
+- If p90 exceeds 8 min with warm caches, the job that sets it is split or moved (for example to `develop-ci.yml`),
+  in a reviewed PR, before more gates are added.
 - A test PR that changes only a file under `platform/windows/` runs `windows-clang-cl` and `desktop`; one that changes
   only Java runs `android-java`; one under `docs/` runs only `changes` and `pr-ok`; a PR to `master` from a branch
   other than `develop` fails `pr-ok`.
@@ -289,8 +290,6 @@ computed on every mutant of the diff).
 
 ## Open questions
 
-- The 8 min p90 budget is a proposal for the owner to approve or change.
-- Should promotion (ADR 0002) refuse an RC whose commit failed `develop-ci.yml`?
 - Source-based coverage with `clang-cl` on Windows (`-fprofile-instr-generate -fcoverage-mapping` and `llvm-cov`) was
   not verified; if it does not work, `platform/windows` coverage needs another tool or the gate falls back to the
   exemption list of ADR 0008 for that directory, which the owner would have to approve.

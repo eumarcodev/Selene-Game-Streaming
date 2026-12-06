@@ -67,7 +67,7 @@ compatibility rule so a mismatched build fails loudly instead of corrupting memo
 
 | OS | Backend | Rule |
 |---|---|---|
-| Android | Android Keystore | An AES-256-GCM key generated inside Android Keystore (non-exportable) encrypts the PKCS#8 blob, which is stored in the app's private files. Needs API 23 (`KeyGenParameterSpec`) (unverified for the exact API level); on API 21-22 (`minSdk 21` in `app/build.gradle`) the fallback is the plain private file, as today. |
+| Android | Android Keystore | An AES-256-GCM key generated inside Android Keystore (non-exportable) encrypts the PKCS#8 blob, which is stored in the app's private files. `KeyGenParameterSpec` needs API 23, which minSdk 24 (ADR 0004 decision 11) always satisfies; today minSdk is 21 and the key is a plain private file. |
 | Windows | DPAPI | `CryptProtectData` in user scope (no `CRYPTPROTECT_LOCAL_MACHINE`, with `CRYPTPROTECT_UI_FORBIDDEN`), blob under `%LOCALAPPDATA%\Selene`. DPAPI binds decryption to the user's logon credentials and adds a MAC (Microsoft Learn, `CryptProtectData`). |
 | macOS, iOS | Keychain | Generic-password item, service `com.eumarcodev.selene`, account `client-key`; on iOS accessible after first unlock, this device only. |
 | Linux | Secret Service via libsecret | Item with attributes `application=selene`, `name=client-key`. Works with GNOME Keyring, KeePassXC and KWallet (KDE Frameworks >= 5.97 exposes `org.freedesktop.secrets`). |
@@ -206,8 +206,8 @@ compatibility rule so a mismatched build fails loudly instead of corrupting memo
 
 - Positive: the identity, hosts and settings survive the move to the core without re-pairing; desktop and Android
   share one schema and one migration code path; Selene never collides with Moonlight's stores.
-- Positive: Android key at rest becomes encrypted on API >= 23 devices.
-- Negative: Linux without a Secret Service provider and Android API 21-22 keep an unencrypted key file; this is
+- Positive: Android key at rest becomes encrypted on every supported device (minSdk 24, ADR 0004 decision 11).
+- Negative: Linux without a Secret Service provider keeps an unencrypted key file; this is
   documented and reported in the UI, not hidden.
 - Negative: an Android Keystore key can be lost (for example after some lock-screen changes, unverified for which
   events); the identity is then unrecoverable (`SELENE_ERR_IDENTITY_UNRECOVERABLE`) and the user resets and re-pairs
@@ -244,8 +244,6 @@ compatibility rule so a mismatched build fails loudly instead of corrupting memo
 - Android Keystore key loss events other than backup/transfer (lock-screen change, OS update) need a check of current
   Android behaviour before the importer ships; behaviour is unverified here. The decision above already handles them
   (unrecoverable state + reset), so this only affects how often users will see it.
-- Whether to keep Android API 21-22 support at all is a product decision outside this ADR; dropping it would remove
-  the unencrypted fallback on Android.
 - Whether `config.json` (settings, profiles) is included in Android backup: today `sharedpref` is excluded because it
   "often contains device-specific data" (comment in both rule files); profiles in `files/profiles/` are backed up.
   Not decided here; the identity exclusion above is decided.

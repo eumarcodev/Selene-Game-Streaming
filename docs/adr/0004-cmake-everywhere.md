@@ -114,7 +114,7 @@ Facts that constrain the move:
 7. Migration order (owner decisions 2026-12-06 and the orchestrated decision on the restructure scope):
    1. **Restructure PR** (ADR 0001 decision 6, ADR 0002 rule 18): moves files only; ndk-build, `Android.mk`, the
       `:pyrowave` module, both `.so` names and the four ABIs stay as they are.
-   2. **32-bit ABI drop** (decision 9), its own PR.
+   2. **64-bit-only and minSdk 24 PR** (decisions 9 and 11), its own PR; both are behaviour changes.
    3. **Build-system PR**: replaces ndk-build with CMake, dissolves `:pyrowave`, moves `moonlight-common-c` to
       `third_party/`, produces the single library of decision 10 and changes the two `System.loadLibrary` calls to it.
       The prebuilt static OpenSSL (1.1.1q, `moonlight-core/openssl/include/openssl/opensslv.h`) and `libopus` archives
@@ -134,15 +134,18 @@ Facts that constrain the move:
    the two ABIs from `splits.abi` (today `app/build.gradle` lines 159-164) and from the prebuilt directories, and
    states in its release notes that 32-bit devices no longer receive updates. Afterwards PyroWave and the core are built for
    the same two ABIs, which the single library of decision 10 needs.
+11. Android minSdk (owner decision 2026-12-06): `minSdk` is raised from 21 to 24 (Android 7.0). Today it is 21
+    (`app/build.gradle`). This removes the conflict with PyroWave's API 24 NDK headers and keeps the single library
+    of decision 10. It is a behaviour change (devices on Android 5.0 to 6.x stop receiving updates), so it ships in the
+    same separate PR as the 64-bit-only change of decision 9, with a release-notes line saying so, and not in the
+    restructure PR.
 10. **One native shared library per app.** Each app binary links the core exactly once: Android ships a single
     `libselene.so` (core + C facade + JNI bridge + `moonlight-common-c` + the PyroWave player); the desktop app links
     the same static libraries into its executable. No static library is linked into two shared objects of one app, so
     no global state (moonlight-common-c's process globals, core singletons) is duplicated. Apps reach the core only
     through the C facade; platform implementations (decoder, audio, input, secret store) are registered through C
     entry points `selene_register_*` taking C vtables, so no C++ interface crosses the facade (ADR 0003). The
-    PyroWave sources need the API 24 NDK headers while the rest targets API 21 (Context); the build-system PR must
-    show that `libselene.so` built for API 21 with the PyroWave sources still loads on an API 21-23 device (no
-    unresolved symbol at load; Vulkan stays loaded at run time through volk), or that open question is decided first.
+    PyroWave sources need the API 24 NDK headers; with minSdk 24 (decision 11) the whole library is built for API 24.
 
 ## Alternatives considered
 
@@ -205,9 +208,5 @@ Facts that constrain the move:
 ## Open questions
 
 - Exact minimum CMake version (depends on the Qt 6.12 and vcpkg pins, ADR 0006).
-- Single library vs API levels (decision 10): PyroWave's NDK Vulkan headers need API 24 while the app's minSdk is 21.
-  If a `libselene.so` that contains the PyroWave sources cannot load on API 21-23, the options are raising minSdk to
-  24 (ADR 0011 already asks whether to keep API 21-22) or an exception to the one-library rule for PyroWave. Decided
-  before the build-system PR.
 - Whether AGP lets the project replace its toolchain file was not verified; decision 5 does not rely on it (vcpkg is
   consumed through `find_package` paths on Android, not through the vcpkg toolchain).

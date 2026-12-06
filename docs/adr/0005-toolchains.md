@@ -156,4 +156,5 @@ Facts checked on 2026-12-06 (sources under Verification):
 - Mull's Ubuntu 26.04 package together with the distribution's `clang-22` on the `ubuntu-26.04` runner was not tried
   (that Ubuntu 26.04 packages `clang-22` is inferred from Mull's package, not checked);
   a one-hour spike must confirm it (plugin loads, a mutant is killed) before this ADR and ADR 0008 are Accepted.
-- Whether Android minSdk 21 is still supported by NDK r30 was not verified; the NDK upgrade PR must check it.
+- The NDK upgrade PR must check that NDK r30's minimum supported API level is <= 24, the Android minSdk after ADR 0004
+  decision 11 (owner decision 2026-12-06; today minSdk is 21).

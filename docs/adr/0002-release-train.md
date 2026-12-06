@@ -116,7 +116,9 @@ ADR), it would become the normal path.
 ### Stable
 
 10. A stable release must build **every** platform, always, from the **promoted commit**, defined as the commit of the
-    RC being promoted (`rc-sha` in `promote.yml`), with the stable version `X.Y.Z`. It must not reuse RC artifacts:
+    RC being promoted (`rc-sha` in `promote.yml`), with the stable version `X.Y.Z` (owner decision 2026-12-06: the
+    stable is built from the RC commit, never from the `master` merge commit, so the Android `versionCode` never
+    decreases). It must not reuse RC artifacts:
     the `build-stable` job of `rc.yml`, the `selene-android-stable*` artifacts, the "Find the stable build of the RC"
     step and the `run-id: rc-run` lines of `promote.yml` (lines 55, 121-145, 193, 236) are removed.
 11. Building from `rc-sha` and not from the `master` merge commit is required for rule 3 (see "A latent fault"); the
@@ -129,6 +131,10 @@ ADR), it would become the normal path.
     compiler versions of `toolchains.json` at the promoted commit (ADR 0005 decision 7), and each build job first
     asserts the installed compiler versions against `toolchains.json`. `promote.yml` runs all builds before it creates
     the tag or the release; a failure stops it before tagging, and the job summary names the failed platform.
+    (owner decision 2026-12-06) A failure of any develop-only check of ADR 0009 decision 9 (`develop-ci.yml`: GCC,
+    macOS, full-tree clang-tidy, etc.) on the RC's commit also **blocks** promotion. `promote.yml` checks it before it
+    builds: the `develop-ci.yml` run for that exact commit (`rc-sha`) must exist and be green; a missing, running,
+    failed or cancelled run stops the promotion with a message naming the run.
 
 ### Assets and artifacts
 
@@ -227,9 +233,5 @@ ADR), it would become the normal path.
 
 ## Open questions
 
-- Rule 10 defines "promoted commit" as the RC's commit (`rc-sha`), not the `master` merge commit, because of the
-  versionCode invariant. The owner should confirm this reading of the decision.
-- Should a failed develop-only check (ADR 0009: GCC, macOS, full clang-tidy) on the RC's commit block the promotion?
-  This ADR does not require it; ADR 0009 proposes it.
 - The root `appveyor.yml` (Gradle `build connectedCheck`) is a leftover of the upstream lineage; it is not known
   whether an AppVeyor hook is still active. It should be removed or confirmed in a separate issue.
