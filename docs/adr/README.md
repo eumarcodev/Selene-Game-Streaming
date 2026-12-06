@@ -39,17 +39,17 @@ in this folder, one file per decision, named `NNNN-kebab-title.md`. Numbers are 
 
 | ADR | Title | Status |
 |---|---|---|
-| [0001](0001-monorepo-scope.md) | Monorepo scope and repository rule | Proposed |
-| [0002](0002-release-train.md) | Release train | Proposed |
-| [0003](0003-core-and-c-facade.md) | Qt-free core, C facade, HTTP/TLS/crypto | Proposed |
-| [0004](0004-cmake-everywhere.md) | CMake everywhere with presets | Proposed |
-| [0005](0005-toolchains.md) | Toolchains | Proposed |
-| [0006](0006-dependencies-vcpkg.md) | Dependencies: vcpkg manifest with pinned baseline | Proposed |
-| [0007](0007-language-style-analysis-warnings.md) | Language standard, code style, static analysis, warnings policy | Proposed |
-| [0008](0008-testing-strategy.md) | Testing strategy | Proposed |
-| [0009](0009-pull-request-ci.md) | Pull-request CI and its run-time budget | Proposed |
-| [0010](0010-signing-packaging-updates.md) | Signing, packaging and updates | Proposed |
-| [0011](0011-key-storage-config-i18n-api-versioning.md) | Pairing key storage, config format, i18n, core API versioning | Proposed |
-| [0012](0012-stream-window-and-qml-ui.md) | Stream window vs QML UI, Qt version policy | Proposed |
-| [0013](0013-acceptance-hardware.md) | Acceptance hardware | Proposed |
-| [0014](0014-desktop-platform-stack.md) | Desktop platform stack: decode, audio, input, discovery, logging | Proposed |
+| [0001](0001-monorepo-scope.md) | Monorepo scope and repository rule | Accepted |
+| [0002](0002-release-train.md) | Release train | Accepted |
+| [0003](0003-core-and-c-facade.md) | Qt-free core, C facade, HTTP/TLS/crypto | Accepted |
+| [0004](0004-cmake-everywhere.md) | CMake everywhere with presets | Accepted |
+| [0005](0005-toolchains.md) | Toolchains | Accepted |
+| [0006](0006-dependencies-vcpkg.md) | Dependencies: vcpkg manifest with pinned baseline | Accepted |
+| [0007](0007-language-style-analysis-warnings.md) | Language standard, code style, static analysis, warnings policy | Accepted |
+| [0008](0008-testing-strategy.md) | Testing strategy | Accepted |
+| [0009](0009-pull-request-ci.md) | Pull-request CI and its run-time budget | Accepted |
+| [0010](0010-signing-packaging-updates.md) | Signing, packaging and updates | Accepted |
+| [0011](0011-key-storage-config-i18n-api-versioning.md) | Pairing key storage, config format, i18n, core API versioning | Accepted |
+| [0012](0012-stream-window-and-qml-ui.md) | Stream window vs QML UI, Qt version policy | Accepted |
+| [0013](0013-acceptance-hardware.md) | Acceptance hardware | Accepted |
+| [0014](0014-desktop-platform-stack.md) | Desktop platform stack: decode, audio, input, discovery, logging | Accepted |

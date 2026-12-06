@@ -1,6 +1,6 @@
 # ADR 0008: Testing strategy
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-06
 - Deciders: eumarcodev
 - Issue: eumarcodev/Helios-Server#219

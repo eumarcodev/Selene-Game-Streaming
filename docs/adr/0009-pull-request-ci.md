@@ -1,6 +1,6 @@
 # ADR 0009: Pull-request CI and its run-time budget
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-06
 - Deciders: eumarcodev
 - Issue: eumarcodev/Helios-Server#219
