@@ -72,8 +72,10 @@ Facts checked on 2026-12-06:
    `llvm-readelf` on the result.
 4. Qt is not obtained from vcpkg (owner decision 2026-12-06). Desktop CI and developers use the official Qt binaries
    of the newest release (6.12 today, ADR 0012) installed by `aqtinstall` (pinned to an exact Qt version, for example
-   6.12.1; the official online installer for local use), with
-   `CMAKE_PREFIX_PATH` set by the preset. Reasons: vcpkg has no Qt 6.12 port yet (above); building Qt from source is
+   6.12.1; the official online installer for local use), with `CMAKE_PREFIX_PATH` set by the preset. Verified
+   2026-12-06: `aqtinstall` 3.3.0 fails on Qt 6.12 because download.qt.io now splits the 6.12 repository per
+   architecture; CI needs an `aqtinstall` release that supports it or the official installer run unattended with a
+   Qt account token (see Open questions). Reasons: vcpkg has no Qt 6.12 port yet (above); building Qt from source is
    much slower than downloading binaries (no number measured here; the vcpkg feature-test baseline marks `qtwebengine`
    as skipped because it takes about 3 hours per feature, which gives the order of magnitude for large Qt modules), and
    binary caching only helps after the first build; and the official binaries are what the Qt Company tests. The Qt
@@ -163,8 +165,9 @@ Facts checked on 2026-12-06:
 
 ## Open questions
 
-- Qt 6.12 via `aqtinstall`: confirm package availability for the CI host platforms (not verified) and the licence
-  terms of the open-source edition inside a GPL-3 app (ADR 0012 links the LGPL-3 modules dynamically).
+- Qt 6.12 in CI: the owner installed it locally with the official installer because `aqtinstall` 3.3.0 cannot read
+  the per-architecture repository layout of Qt 6.12; how CI runners obtain Qt 6.12 must be settled in the first
+  desktop CI PR.
 - Cache backend and size limits (GitHub Actions cache versus NuGet on GitHub Packages) need measuring.
 - Whether `x64-windows-static-md` is the right triplet when Qt is dynamic (mixing CRT and linkage must be tested).
 - Building the Android triplets (OpenSSL needs Perl) on a Windows developer machine was not tried; if it does not work,

@@ -156,6 +156,4 @@ Facts checked on 2026-12-06 (sources under Verification):
 - Mull's Ubuntu 26.04 package together with the distribution's `clang-22` on the `ubuntu-26.04` runner was not tried
   (that Ubuntu 26.04 packages `clang-22` is inferred from Mull's package, not checked);
   a one-hour spike must confirm it (plugin loads, a mutant is killed) before this ADR and ADR 0008 are Accepted.
-- The Qt documentation page consulted did not label Qt 6.12 as an LTS (it listed 6.8 as the most recent LTS); the
-  support end date 2031-09-30 matches the owner's note. See ADR 0012.
 - Whether Android minSdk 21 is still supported by NDK r30 was not verified; the NDK upgrade PR must check it.
